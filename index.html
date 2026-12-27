@@ -22,7 +22,6 @@
     /* ----- top bar ----- */
     .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       padding: 16px 20px;
       background: #0b0d12;
@@ -51,46 +50,6 @@
     .brand-text span {
       color: #00b4d8;
     }
-    .menu-btn {
-      background: none;
-      border: none;
-      color: #e6edf3;
-      font-size: 22px;
-    }
-
-    /* ----- mobile drawer menu ----- */
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -260px;
-      width: 260px;
-      height: 100vh;
-      background: #11161f;
-      border-left: 1px solid #1e2633;
-      padding: 24px 20px;
-      transition: right 0.3s ease;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .drawer.open { right: 0; }
-    .drawer a {
-      font-size: 14px;
-      font-weight: 500;
-      color: #aeb9c7;
-      padding: 8px 0;
-      border-bottom: 1px solid #1a212d;
-    }
-    .drawer a:hover { color: #00b4d8; }
-    .drawer-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 90;
-    }
-    .drawer-overlay.open { display: block; }
 
     /* ----- container ----- */
     .container {
@@ -267,21 +226,7 @@
       </svg>
       <div class="brand-text">TRUST <span>MANAGEMENT</span></div>
     </div>
-    <button class="menu-btn" onclick="toggleDrawer()">
-      <i class="fas fa-bars"></i>
-    </button>
   </header>
-
-  <!-- Drawer Menu -->
-  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
-  <nav class="drawer" id="drawer">
-    <h4 style="font-size:12px; letter-spacing:1.5px; color:#00b4d8; text-transform:uppercase;">Menu</h4>
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="reviews.html">Client Reviews</a>
-    <a href="contact.html">Contact</a>
-    <a href="login.html">Client Login</a>
-  </nav>
 
   <main class="container">
 
@@ -415,12 +360,6 @@
   </main>
 
   <script>
-    // Drawer toggle
-    function toggleDrawer() {
-      document.getElementById('drawer').classList.toggle('open');
-      document.getElementById('drawerOverlay').classList.toggle('open');
-    }
-
     // Show "Contact Your Dedicated Agent" popup (no contact details)
     function showAgentPopup() {
       const overlay = document.createElement('div');
